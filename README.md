@@ -44,3 +44,16 @@ To have Afaq e-mailed on every enquiry, fill in the `SMTP_*` and `NOTIFY_EMAIL` 
 cd client && npm run build             # builds client/dist
 cd server && NODE_ENV=production npm start  # serves the API and the built site on PORT (default 5000)
 ```
+
+## Live site (Cloudflare Pages)
+
+Live at **https://off-beat-travellers.pages.dev**. On Cloudflare the API runs as a Pages Function
+(`client/functions/api/[[path]].js`), which reads the same data files in `server/src/data/`.
+Form submissions are stored in the `SUBMISSIONS` KV namespace (see `client/wrangler.toml`).
+
+```bash
+cd client && npm run deploy   # build and publish to Cloudflare Pages
+curl https://off-beat-travellers.pages.dev/api/admin/enquiries -H "x-admin-key: <ADMIN_KEY>"
+```
+
+`ADMIN_KEY` is a Cloudflare secret: change it with `npx wrangler pages secret put ADMIN_KEY --project-name off-beat-travellers`, then redeploy.

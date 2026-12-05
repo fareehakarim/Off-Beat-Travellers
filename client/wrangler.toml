@@ -1,0 +1,8 @@
+# Cloudflare Pages config. Deploy with: npm run deploy (from client/)
+name = "off-beat-travellers"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "SUBMISSIONS"
+id = "27a4bc9b791b4a8eb72e14adca89d7e6"
