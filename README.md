@@ -14,7 +14,7 @@ cd server && npm install && npm run dev   # API on :5000
 cd client && npm install && npm run dev   # website on http://localhost:5173
 ```
 
-Copy `server/.env.example` to `server/.env` first and set an `ADMIN_KEY`.
+Create `server/.env` first with `PORT`, `CLIENT_ORIGIN`, `ADMIN_KEY` and optionally `SMTP_*` / `NOTIFY_EMAIL`.
 
 ## Where to edit things
 
@@ -36,7 +36,7 @@ curl http://localhost:5000/api/admin/enquiries -H "x-admin-key: <ADMIN_KEY from 
 # also: /api/admin/messages, /api/admin/subscribers
 ```
 
-To have Afaq e-mailed on every enquiry, fill in the `SMTP_*` and `NOTIFY_EMAIL` values in `server/.env` (see `server/.env.example`).
+To have Afaq e-mailed on every enquiry, fill in the `SMTP_*` and `NOTIFY_EMAIL` values in `server/.env`.
 
 ## Production
 
